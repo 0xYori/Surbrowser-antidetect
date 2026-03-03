@@ -66,5 +66,3 @@
 - [x] Missing type declarations di `electron.d.ts` (`browseForChrome`, `browseForExtension`, `syncBookmarks`, `getAllProfileNames`)
 - [x] Duplicate `onChange` attribute di address bar input (fixed)
 
-## Build Status
-- ✅ Build: 0 errors, 1385 modules, 555.59 kB JS (latest)
