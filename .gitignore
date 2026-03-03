@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build output
+out/
+dist/
+dist-portable/
+*.local
+
+# Electron / Vite
+.electron-vite/
+
+# Logs & debug
+*.log
+npm-debug.log*
+test-output.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+
+# Chrome binary (jika ada, biasanya besar)
+chrome-win/
