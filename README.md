@@ -1,6 +1,5 @@
-# SurBrowser - TODO
+# SurBrowser 
 
-## Completed
 
 - [x] Address bar bottom border fix (border-radius 20px, pill shape)
 - [x] URL display full (hostname + path + search)
