@@ -1,68 +1,144 @@
-# SurBrowser 
+<div align="center">
 
+  ![SurBrowser Logo](docs/surbrowser-logo.png)
 
-- [x] Address bar bottom border fix (border-radius 20px, pill shape)
-- [x] URL display full (hostname + path + search)
-- [x] Proxy selector dark background fix (white theme)
-- [x] setHeaderHeight fix (124 → 134)
-- [x] Window drag fix (.titlebar-drag * + .titlebar * -webkit-app-region: drag)
-- [x] Scroll overscroll fix (overscroll-behavior: none injected to BrowserView)
-- [x] Font HD — text-rendering: optimizeLegibility, font-feature-settings, font-size: 14px
-- [x] Proxy auto speed check — auto-test saat tab Proxy dibuka + "Test All" button
-- [x] Speed di Profiles — latency badge (hijau/kuning/merah) di ProfileCard
-- [x] Geo auto dari proxy — tombol "📍 Auto dari Proxy IP" di Geolocation section
-- [x] test-proxy IPC — return lat, lon, timezone dari ip-api.com
-- [x] Font List Spoofing — override document.fonts.check() + load() di inject script
-- [x] WebRTC Blocking — RTCPeerConnection + getUserMedia disabled di built-in browser
-- [x] Fingerprint Checker — tombol "🔍 FP" di toolbar browser (BrowserLeaks, PixelScan, CreepJS, WebRTC, Canvas, Audio, Fonts, IP)
-- [x] Auto Clear Cache/Session — toggle di Settings > Privacy & Security, auto-save, clear saat browser ditutup
-- [x] Build: SurBrowser-Portable.exe @ 10:43 AM 2/27/2026 ✅
-- [x] Fix: Auto-clear partition name salah (`persist:profile-` → `persist:stealth-profile-`)
-- [x] Fix: `TypeError: Object has been destroyed` di `updateTab` — guard `win.isDestroyed()` sebelum `send()`
-- [x] Rebuild: app.asar @ 9:18 PM 2/27/2026 ✅
+  # SurBrowser
 
-## Latest Session — New Features Added ✅
+  **Professional anti-detect browser manager** — Create and manage multiple browser profiles with unique fingerprints, proxy support, and a modern desktop app.
 
-### 🔴 Critical Anti-Detect
-- [x] **ClientRects Noise** — `getBoundingClientRect()` + `getClientRects()` seeded noise (±0.2px) di `buildInjectScript`
-- [x] **WebGL GPU Preset UI** — Pilih Intel/NVIDIA/AMD di Advanced tab CreateProfileModal
-- [x] **Battery Level/Status UI** — Pilih level (30-100%) + charging/discharging di Advanced tab
-- [x] **Connection Type/Downlink/RTT UI** — WiFi/4G/3G/2G + speed settings di Advanced tab
-- [x] **Timezone Auto-Sync dari Proxy** — Auto-match ke TIMEZONES list di handleAutoGeoFromProxy
+</div>
 
-### 🧩 Chrome Extension Support
-- [x] `extensions?: string[]` di Profile type (`src/types/index.ts`)
-- [x] `browse-for-extension` IPC handler — validasi manifest.json (`electron/main/index.ts`)
-- [x] Extension Manager UI di Advanced tab CreateProfileModal (add/remove extensions)
-- [x] External Chrome: `--load-extension=injector,ext1,ext2,...` (`launchBrowser`)
-- [x] Built-in Browser: `session.loadExtension()` per profil (`setupProfileSession`)
-- [x] `browseForExtension` di preload/index.ts
+---
 
-### 📤 Multi-window Sync (Bookmarks)
-- [x] `sync-bookmarks` IPC handler — copy bookmarks JSON antar profil
-- [x] `get-all-profile-names` IPC handler
-- [x] `syncBookmarks` + `getAllProfileNames` di preload/index.ts + preload/browser.ts
-- [x] "Sync Bookmarks to Profiles" button di More menu BrowserApp (⋯)
-- [x] Sync Modal — checkbox pilih target profil, Select All/Clear, success toast
+## Tech
 
-### 🔴 Anti-Detect Tambahan
-- [x] **CPU Cores Noise** — ±1 variasi dari seeded PRNG (`hardwareConcurrency` lebih natural)
+[![Electron](https://img.shields.io/badge/Electron-28-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Zustand](https://img.shields.io/badge/Zustand-4-443C68?logo=zustand&logoColor=white)](https://github.com/pmndrs/zustand)
 
-### 🍪 Cookie Import/Export
-- [x] `browser-export-cookies` IPC — get ALL cookies dari profile session (bukan hanya tab aktif)
-- [x] `browser-import-cookies` IPC — set cookies ke profile session dari JSON array
-- [x] `exportCookies` + `importCookies` di `preload/browser.ts`
-- [x] Export/Import buttons di Cookie Manager panel (BrowserApp)
+---
 
-### 🎨 UX Improvements
-- [x] **ProfileCard hover glow** — dynamic glow dengan warna profile color (hexToRgba)
-- [x] **ProfileCard 4-cell info grid** — Timezone, Language, Screen Resolution (Monitor icon), CPU Cores (Cpu icon)
-- [x] **ProfileCard tags display** — colored badges dengan profile color (max 3 + overflow counter)
-- [x] **Address bar history suggestions** — dropdown saat typing (lazy load history, max 6 results, onMouseDown untuk navigate)
-- [x] Tab close button only visible on hover (sudah ada di browser.css)
+## Features
 
-### 🔧 Bug Fixes
-- [x] Duplicate `bookmarksDir` variable di `sync-bookmarks` handler
-- [x] Missing type declarations di `electron.d.ts` (`browseForChrome`, `browseForExtension`, `syncBookmarks`, `getAllProfileNames`)
-- [x] Duplicate `onChange` attribute di address bar input (fixed)
+- **Multi-profile management** — Create, edit, and launch isolated browser profiles with custom names, tags, and folders.
+- **Fingerprint control** — Per-profile settings for user agent, platform, screen size, timezone, language, WebRTC, canvas/WebGL/audio noise, fonts, and optional geo spoofing & mobile emulation.
+- **Proxy support** — Attach HTTP, HTTPS, SOCKS4, or SOCKS5 proxies to any profile.
+- **Dashboard & stats** — Overview of profiles, running instances, and quick actions.
+- **Themes** — Dark, light, and cyberpunk UI themes.
+- **Portable & installer** — Build as a single portable `.exe` or Windows installer (NSIS).
 
+---
+
+## Screenshots
+
+| Dashboard & profile management |
+| ----------------------------- |
+| ![SurBrowser Dashboard](docs/surbrowser-dashboard.png) |
+
+*Single-window dashboard with sidebar, profile cards, and quick actions.*
+
+---
+
+## Tech Stack
+
+| Layer        | Stack                          |
+| ------------ | ------------------------------ |
+| Desktop      | Electron 28                    |
+| UI           | React 18, TypeScript, Tailwind |
+| Build        | Vite 5, electron-vite          |
+| State        | Zustand                        |
+| Icons & UX   | Lucide React, Framer Motion    |
+
+---
+
+## Prerequisites
+
+- **Node.js** 18+  
+- **npm** (or yarn/pnpm)  
+- **Windows** (primary target; portable & NSIS builds)
+
+---
+
+## Quick Start
+
+### Clone & install
+
+```bash
+git clone https://github.com/0xYori/antidetect-browser.git
+cd antidetect-browser
+npm install
+```
+
+### Run in development
+
+```bash
+npm run dev
+```
+
+Or use the provided script:
+
+```bash
+run-dev.bat
+```
+
+### Build for production
+
+| Command              | Output                          |
+| -------------------- | -------------------------------- |
+| `npm run build`      | Build app (no installer)         |
+| `npm run package`    | Portable `.exe` (x64)            |
+| `npm run package:installer` | NSIS installer (x64)      |
+| `npm run package:all`       | Portable + installer        |
+
+Build artifacts go to `dist-portable/` (see `package.json` → `build.directories.output`).
+
+---
+
+## Project structure
+
+```
+antidetect-browser/
+├── docs/               # Logo & screenshots for README
+├── electron/           # Main process & preload
+│   ├── main/           # Browser window, IPC, app logic
+│   └── preload/        # Secure bridge to renderer
+├── src/                # Renderer (React)
+│   ├── components/     # Dashboard, Profiles, Proxy, Settings, UI
+│   ├── browser/        # Embedded browser window UI
+│   ├── store/          # Zustand store
+│   ├── types/          # TypeScript types
+│   └── utils/          # e.g. fingerprint helpers
+├── package.json
+├── electron.vite.config.ts
+└── tailwind.config.js
+```
+
+---
+
+## Configuration
+
+- **Chrome binary** — The build expects a `chrome-win` directory for the browser binary (see `package.json` → `build.extraResources`). Add your Chromium/Chrome build there for packaging.
+- **Themes** — Stored in app settings; options: `dark`, `white`, `cyberpunk`.
+
+---
+
+## License
+
+Copyright © 2024 SurBrowser. All rights reserved.
+
+---
+
+## Contributing
+
+1. Fork the repo  
+2. Create a branch (`git checkout -b feature/your-feature`)  
+3. Commit your changes (`git commit -m 'Add some feature'`)  
+4. Push to the branch (`git push origin feature/your-feature`)  
+5. Open a Pull Request  
+
+---
+
+*Built with Electron + React + Vite.*
